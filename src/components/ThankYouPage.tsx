@@ -1,98 +1,83 @@
 import React from 'react';
-import { Mail, Search, Hourglass, CheckCircle, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
 import './ThankYouPage.css';
 
 const ThankYouPage: React.FC = () => {
   return (
-    <div className="thankyou-page">
-      <div className="ty-wrapper">
-        <svg className="wave-top" viewBox="0 0 1600 140" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#ff2ea0" />
-              <stop offset="100%" stopColor="#F2C98C" />
-            </linearGradient>
-            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="8" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <path d="M0,80 C300,10 700,150 1000,40 C1300,-20 1500,120 1600,80" stroke="url(#waveGradient)" strokeWidth="3" fill="none" filter="url(#softGlow)" />
-        </svg>
+    <div className="flb-ty-root">
+      <div className="flb-ty-topbar">
+        <CheckCircle2 className="flb-ty-topbar-icon" aria-hidden="true" />
+        <span className="flb-ty-topbar-text">¡Tu compra fue realizada con éxito!</span>
+      </div>
 
-        <div className="ty-container">
-          <div className="ty-header">
-            <div>
-              <h1 className="ty-title">🎉 ¡Tu acceso fue liberado con éxito!</h1>
-              <p className="ty-subtitle">Revisa tu correo: ya enviamos tus datos de acceso.</p>
-            </div>
-            <div className="portrait">
-              <CheckCircle className="portrait-icon" size={40} color="#ffffff" />
-            </div>
-          </div>
-
-          <div className="cta-entry">
-            <div className="cta-card">
-              <div className="cta-title">Entra ahora a la Frecuencia del Reencuentro</div>
-              <div className="cta-desc">Activa tu energía y continúa tu proceso guiado.</div>
-              <div className="cta-actions">
-                <a
-                  className="cta-btn"
-                  href="https://frecuenciareencuentro-gzon.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Entrar ahora a la Frecuencia del Reencuentro"
-                >Entrar ahora</a>
-              </div>
-            </div>
-          </div>
-
-          <div className="info-grid">
-            <div className="info-item">
-              <div className="icon-wrap"><Mail color="#fff" size={22} /></div>
-              <div className="info-text">Tu acceso llegó a tu email (Hotmart)</div>
-            </div>
-            <div className="info-item">
-              <div className="icon-wrap"><Search color="#fff" size={22} /></div>
-              <div className="info-text">Busca en la bandeja principal, promociones o spam</div>
-            </div>
-            <div className="info-item">
-              <div className="icon-wrap"><Hourglass color="#fff" size={22} /></div>
-              <div className="info-text">El mensaje puede tardar de 1 a 5 minutos</div>
-            </div>
-          </div>
-
-          <div className="divider" />
-
-          <div className="support-box">
-            <div className="support-title">¿No recibiste tu acceso?</div>
-            <div className="support-text">Escríbenos al soporte:</div>
-            <div className="support-links">
-              <a className="support-link" href="mailto:correofdr@outlook.com" aria-label="Soporte por email">
-                <Mail size={18} color="#fff" /> correofdr@outlook.com
-              </a>
-              <a
-                className="support-link"
-                href="https://wa.me/5511961093355?text=comprei%20a%20frecuencia%20del%20reencuentro%20e%20preciso%20de%20ajuda"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Soporte por WhatsApp"
-              >
-                <MessageCircle size={18} color="#fff" /> WhatsApp: +55 11 96109-3355
-              </a>
-            </div>
-          </div>
-
-          <div className="inspire">
-            <div className="inspire-quote">💖 Hoy comienza tu nueva historia emocional. Estoy orgullosa de ti.</div>
-            <div className="signature">Sofía</div>
+      <main className="flb-ty-container" role="main">
+        <div className="flb-ty-hero">
+          <div className="flb-ty-hero-circle" aria-hidden="true">
+            <CheckCircle2 className="flb-ty-hero-check" />
           </div>
         </div>
-      </div>
-      <div className="mobile-frame" />
+
+        <h1 className="flb-ty-headline">¡Felicidades! Tu acceso está confirmado.</h1>
+
+        <section className="flb-ty-card" aria-labelledby="que-hacer-ahora">
+          <h2 id="que-hacer-ahora" className="flb-ty-card-title">¿Qué hacer ahora?</h2>
+          <ol className="flb-ty-steps">
+            <li className="flb-ty-step">
+              <span className="flb-ty-step-num" aria-hidden="true">1</span>
+              <span className="flb-ty-step-text">
+                Abre el email de Hotmart: tu acceso está allí. Revisa también las carpetas de spam y promociones.
+              </span>
+            </li>
+            <li className="flb-ty-step">
+              <span className="flb-ty-step-num" aria-hidden="true">2</span>
+              <span className="flb-ty-step-text">
+                Sigue las instrucciones del mensaje para acceder a tu protocolo completo.
+              </span>
+            </li>
+            <li className="flb-ty-step">
+              <span className="flb-ty-step-num" aria-hidden="true">3</span>
+              <span className="flb-ty-step-text">
+                Escucha tu primera frecuencia esta misma noche y deja que el proceso comience.
+              </span>
+            </li>
+          </ol>
+        </section>
+
+        <aside className="flb-ty-notice" aria-live="polite">
+          <div className="flb-ty-notice-icon">
+            <Mail aria-hidden="true" />
+          </div>
+          <p className="flb-ty-notice-text">
+            Abre el email de Hotmart con tu acceso. Si no lo ves en los próximos 5 minutos, revisa spam o promociones. Si aún así no aparece, escríbenos a <a className="flb-ty-email" href="mailto:correofdr@outlook.com">correofdr@outlook.com</a> y te lo reenviamos de inmediato.
+          </p>
+        </aside>
+
+        <section className="flb-ty-actions" aria-label="Soporte">
+          <a className="flb-ty-btn flb-ty-btn--email" href="mailto:correofdr@outlook.com" aria-label="Enviar email al soporte">
+            <Mail aria-hidden="true" /> Email de soporte
+          </a>
+          <a
+            className="flb-ty-btn flb-ty-btn--whatsapp"
+            href="https://api.whatsapp.com/send/?phone=5511961093355&text=dudas+ou+reclames%3F+Clic+abajo+en+la+opci%C3%B3n+y+contactanos.&type=phone_number&app_absent=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir WhatsApp de soporte"
+          >
+            <MessageCircle aria-hidden="true" /> WhatsApp
+          </a>
+        </section>
+
+        <div className="flb-ty-message">
+          <p className="flb-ty-quote">
+            “Tu decisión de hoy fue el primer paso para recuperarlo. Confía en el proceso. Yo estoy contigo.”
+          </p>
+          <p className="flb-ty-sign">— Dra. Paola</p>
+        </div>
+      </main>
+
+      <footer className="flb-ty-footer">
+        Frecuencia Límbica · Todos los derechos reservados
+      </footer>
     </div>
   );
 };
